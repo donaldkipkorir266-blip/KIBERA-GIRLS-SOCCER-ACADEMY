@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kibera Girls Soccer Academy</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Montserrat', 'sans-serif'] },
+                    colors: {
+                        kgsa: { green: '#16a34a', dark: '#171717', light: '#f9fafb', accent: '#22c55e' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f9fafb; color: #171717; overflow-x: hidden; }
+        .page-view { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .page-view.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #171717; }
+        ::-webkit-scrollbar-inline { background: #16a34a; }
+        ::-webkit-scrollbar-thumb { background: #16a34a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #22c55e; }
+
+        .hero-overlay { background: linear-gradient(to right, rgba(23,23,23,0.9), rgba(23,23,23,0.4)); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(22, 163, 74, 0.2); }
+        
+        /* Admin specific */
+        .admin-tab-content { display: none; }
+        .admin-tab-content.active { display: block; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- HEADER NAVIGATION -->
+    <nav class="bg-kgsa-dark text-white sticky top-0 z-50 shadow-lg border-b border-kgsa-green">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center cursor-pointer" onclick="navigate('home')">
+                    <div class="w-12 h-12 rounded-full bg-kgsa-green flex items-center justify-center text-white font-bold text-xl mr-3 shadow-lg">
+                        <i class="fa-solid fa-futbol"></i>
+                    </div>
+                    <span class="font-bold text-xl md:text-2xl tracking-wider text-white uppercase">KGSA</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-1 lg:space-x-4">
+                    <button onclick="navigate('home')" class="nav-link px-3 py-2 rounded-md text-sm font-semibold hover:bg-kgsa-green hover:text-white transition">Home</button>
+                    <button onclick="navigate('team')" class="nav-link px-3 py-2 rounded-md text-sm font-semibold hover:bg-kgsa-green hover:text-white transition">Team</button>
+                    <button onclick="navigate('players')" class="nav-link px-3 py-2 rounded-md text-sm font-semibold hover:bg-kgsa-green hover:text-white transition">Players</button>
+                    <button onclick="navigate('fixtures')" class="nav-link px-3 py-2 rounded-md text-sm font-semibold hover:bg-kgsa-green hover:text-white transition">Fixtures</button>
+                    <button onclick="navigate('results')" class="nav-link px-3 py-2 rounded-md text-sm font-semibold hover:bg-kgsa-green hover:text-white transition">Results</button>
+                    <button onclick="navigate('gallery')" class="nav-link px-3 py-2 rounded-md text-sm font-semibold hover:bg-kgsa-green hover:text-white transition">Gallery</button>
+                    <button onclick="navigate('news')" class="nav-link px-3 py-2 rounded-md text-sm font-semibold hover:bg-kgsa-green hover:text-white transition">News</button>
+                    <button onclick="navigate('trophies')" class="nav-link px-3 py-2 rounded-md text-sm font-semibold hover:bg-kgsa-green hover:text-white transition">Trophies</button>
+                    <button onclick="navigate('contact')" class="nav-link px-3 py-2 rounded-md text-sm font-semibold bg-kgsa-green text-white transition ml-2">Contact</button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-kgsa-dark border-t border-gray-700">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <button onclick="navigate('home'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-md text-base font-medium text-white hover:bg-kgsa-green">Home</button>
+                <button onclick="navigate('team'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-md text-base font-medium text-white hover:bg-kgsa-green">Team</button>
+                <button onclick="navigate('players'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-md text-base font-medium text-white hover:bg-kgsa-green">Players</button>
+                <button onclick="navigate('fixtures'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-md text-base font-medium text-white hover:bg-kgsa-green">Fixtures</button>
+                <button onclick="navigate('results'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-md text-base font-medium text-white hover:bg-kgsa-green">Results</button>
+                <button onclick="navigate('gallery'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-md text-base font-medium text-white hover:bg-kgsa-green">Gallery</button>
+                <button onclick="navigate('news'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-md text-base font-medium text-white hover:bg-kgsa-green">News</button>
+                <button onclick="navigate('trophies'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-md text-base font-medium text-white hover:bg-kgsa-green">Trophies</button>
+                <button onclick="navigate('contact'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-md text-base font-medium text-white hover:bg-kgsa-green">Contact</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow">
+        
+        <!-- 1. HOME PAGE -->
+        <div id="view-home" class="page-view active">
+            <!-- Hero Section -->
+            <div class="relative bg-kgsa-dark h-[600px]">
+                <img id="home-hero-img" src="" alt="Hero Background" class="absolute inset-0 w-full h-full object-cover opacity-50">
+                <div class="absolute inset-0 hero-overlay"></div>
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+                    <div class="max-w-2xl text-white">
+                        <h1 id="home-hero-title" class="text-4xl md:text-6xl font-extrabold uppercase tracking-tight mb-4">Kibera Girls Soccer Academy</h1>
+                        <p id="home-hero-desc" class="text-lg md:text-xl mb-8 text-gray-200 border-l-4 border-kgsa-green pl-4">Empowering girls, building futures, and dominating the pitch in Nairobi.</p>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="navigate('team')" class="bg-kgsa-green hover:bg-kgsa-accent text-white font-bold py-3 px-6 rounded shadow-lg transition transform hover:-translate-y-1">View Team</button>
+                            <button onclick="navigate('news')" class="bg-transparent border-2 border-white hover:bg-white hover:text-kgsa-dark text-white font-bold py-3 px-6 rounded shadow-lg transition">Latest News</button>
+                            <button onclick="navigate('fixtures')" class="bg-transparent border-2 border-kgsa-green text-kgsa-green hover:bg-kgsa-green hover:text-white font-bold py-3 px-6 rounded shadow-lg transition">Upcoming Match</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Home Widgets -->
+            <div class="max-w-7xl mx-auto px-4 py-12">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Next Match -->
+                    <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-kgsa-dark card-hover cursor-pointer" onclick="navigate('fixtures')">
+                        <h3 class="text-xl font-bold mb-4 uppercase text-gray-800"><i class="fa-regular fa-calendar text-kgsa-green mr-2"></i> Next Match</h3>
+                        <div id="home-next-match" class="text-center py-4">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                    <!-- Latest Result -->
+                    <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-kgsa-green card-hover cursor-pointer" onclick="navigate('results')">
+                        <h3 class="text-xl font-bold mb-4 uppercase text-gray-800"><i class="fa-solid fa-trophy text-kgsa-green mr-2"></i> Latest Result</h3>
+                        <div id="home-latest-result" class="text-center py-4">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                    <!-- Top Scorer -->
+                    <div class="bg-kgsa-dark text-white rounded-lg shadow-md p-6 border-t-4 border-kgsa-green card-hover cursor-pointer" onclick="navigate('players')">
+                        <h3 class="text-xl font-bold mb-4 uppercase"><i class="fa-solid fa-star text-yellow-400 mr-2"></i> Top Scorer</h3>
+                        <div id="home-top-scorer" class="flex items-center gap-4 py-2">
+                             <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured News & Gallery Summary -->
+            <div class="bg-gray-100 py-12">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="flex justify-between items-end mb-8">
+                        <h2 class="text-3xl font-extrabold uppercase text-kgsa-dark">Latest News</h2>
+                        <button onclick="navigate('news')" class="text-kgsa-green font-bold hover:underline">View All</button>
+                    </div>
+                    <div id="home-news-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. TEAM PAGE -->
+        <div id="view-team" class="page-view py-12">
+            <div class="max-w-7xl mx-auto px-4">
+                <h1 class="text-4xl font-extrabold uppercase mb-8 border-l-8 border-kgsa-green pl-4">Our Team</h1>
+                
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden mb-12">
+                    <img id="team-main-photo" src="" alt="Team Photo" class="w-full h-[400px] object-cover">
+                    <div class="p-8 md:flex gap-8">
+                        <div class="md:w-2/3">
+                            <h2 class="text-2xl font-bold mb-4">Academy History</h2>
+                            <p id="team-history" class="text-gray-700 leading-relaxed mb-6 whitespace-pre-line"></p>
+                            
+                            <h2 class="text-2xl font-bold mb-4">Tactical Setup</h2>
+                            <div class="inline-block bg-kgsa-dark text-white px-4 py-2 rounded-lg font-bold text-xl">
+                                Formation: <span id="team-formation" class="text-kgsa-green"></span>
+                            </div>
+                        </div>
+                        <div class="md:w-1/3 mt-8 md:mt-0 bg-gray-50 p-6 rounded-lg border border-gray-200">
+                            <h3 class="text-xl font-bold mb-4 border-b pb-2 uppercase text-center">Head Coach</h3>
+                            <div class="text-center">
+                                <div class="w-32 h-32 mx-auto rounded-full bg-gray-300 mb-4 overflow-hidden border-4 border-kgsa-green">
+                                    <img id="team-coach-photo" src="" alt="Coach" class="w-full h-full object-cover">
+                                </div>
+                                <h4 id="team-coach-name" class="text-xl font-bold text-kgsa-dark"></h4>
+                                <p id="team-coach-bio" class="text-gray-600 mt-2 text-sm"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. PLAYERS PAGE -->
+        <div id="view-players" class="page-view py-12">
+            <div class="max-w-7xl mx-auto px-4">
+                <h1 class="text-4xl font-extrabold uppercase mb-8 border-l-8 border-kgsa-green pl-4">The Squad</h1>
+                <div class="flex justify-center mb-8 gap-2 flex-wrap" id="player-filters">
+                    <button class="px-4 py-2 bg-kgsa-dark text-white rounded-full text-sm font-bold">All</button>
+                    <button class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-full text-sm font-bold">Goalkeeper</button>
+                    <button class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-full text-sm font-bold">Defender</button>
+                    <button class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-full text-sm font-bold">Midfielder</button>
+                    <button class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-full text-sm font-bold">Forward</button>
+                </div>
+                <div id="players-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. PLAYER PROFILE PAGE -->
+        <div id="view-player-profile" class="page-view py-12">
+            <div class="max-w-5xl mx-auto px-4">
+                <button onclick="navigate('players')" class="mb-6 text-kgsa-green font-bold hover:underline"><i class="fa-solid fa-arrow-left"></i> Back to Squad</button>
+                
+                <div class="bg-white rounded-xl shadow-2xl overflow-hidden flex flex-col md:flex-row relative">
+                    <!-- Jersey Number Background -->
+                    <div id="profile-bg-number" class="absolute top-0 right-4 text-[150px] font-black text-gray-100 z-0 leading-none select-none"></div>
+                    
+                    <div class="md:w-1/3 bg-kgsa-dark p-8 text-center relative z-10">
+                        <img id="profile-photo" src="" alt="Player" class="w-48 h-48 mx-auto rounded-full object-cover border-4 border-kgsa-green shadow-lg mb-4">
+                        <h2 id="profile-name" class="text-3xl font-extrabold text-white uppercase tracking-wider mb-1"></h2>
+                        <p id="profile-position" class="text-kgsa-green font-bold text-lg uppercase"></p>
+                    </div>
+                    
+                    <div class="md:w-2/3 p-8 relative z-10">
+                        <h3 class="text-2xl font-bold mb-6 uppercase border-b-2 border-kgsa-green inline-block">Player Stats & Info</h3>
+                        
+                        <div class="grid grid-cols-2 gap-y-6 gap-x-4 mb-8">
+                            <div><p class="text-gray-500 text-sm uppercase font-bold">Jersey No.</p><p id="profile-number" class="text-2xl font-black text-kgsa-dark"></p></div>
+                            <div><p class="text-gray-500 text-sm uppercase font-bold">Height</p><p id="profile-height" class="text-xl font-bold"></p></div>
+                            <div><p class="text-gray-500 text-sm uppercase font-bold">Strong Foot</p><p id="profile-foot" class="text-xl font-bold"></p></div>
+                            <div><p class="text-gray-500 text-sm uppercase font-bold">Age</p><p id="profile-age" class="text-xl font-bold"></p></div>
+                        </div>
+
+                        <div class="bg-gray-50 p-6 rounded-lg flex justify-around text-center border border-gray-200">
+                            <div>
+                                <div class="text-4xl font-black text-kgsa-green mb-1" id="profile-goals"></div>
+                                <div class="text-sm font-bold text-gray-600 uppercase">Goals</div>
+                            </div>
+                            <div>
+                                <div class="text-4xl font-black text-kgsa-green mb-1" id="profile-assists"></div>
+                                <div class="text-sm font-bold text-gray-600 uppercase">Assists</div>
+                            </div>
+                            <div>
+                                <div class="text-4xl font-black text-kgsa-green mb-1" id="profile-apps"></div>
+                                <div class="text-sm font-bold text-gray-600 uppercase">Apps</div>
+                            </div>
+                        </div>
+
+                        <div id="profile-video-container" class="mt-8 hidden">
+                            <h3 class="text-xl font-bold mb-4 uppercase"><i class="fa-solid fa-video text-kgsa-green mr-2"></i> Highlights</h3>
+                            <a id="profile-video-link" href="#" target="_blank" class="inline-flex items-center bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
+                                <i class="fa-brands fa-youtube mr-2"></i> Watch Video
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. FIXTURES PAGE -->
+        <div id="view-fixtures" class="page-view py-12">
+            <div class="max-w-5xl mx-auto px-4">
+                <h1 class="text-4xl font-extrabold uppercase mb-8 border-l-8 border-kgsa-green pl-4">Upcoming Fixtures</h1>
+                <div id="fixtures-list" class="space-y-4">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. RESULTS PAGE -->
+        <div id="view-results" class="page-view py-12">
+            <div class="max-w-5xl mx-auto px-4">
+                <h1 class="text-4xl font-extrabold uppercase mb-8 border-l-8 border-kgsa-green pl-4">Match Results</h1>
+                <div id="results-list" class="space-y-4">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. MATCH CENTER PAGE -->
+        <div id="view-match-center" class="page-view py-12">
+            <div class="max-w-5xl mx-auto px-4">
+                <button onclick="navigate('results')" class="mb-6 text-kgsa-green font-bold hover:underline"><i class="fa-solid fa-arrow-left"></i> Back to Results</button>
+                
+                <div class="bg-kgsa-dark text-white rounded-t-xl p-8 text-center relative overflow-hidden">
+                    <!-- Background pattern -->
+                    <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#16a34a 2px, transparent 2px); background-size: 30px 30px;"></div>
+                    
+                    <div class="relative z-10 flex flex-col md:flex-row justify-center items-center gap-8">
+                        <div class="text-center w-1/3">
+                            <div class="w-24 h-24 bg-white rounded-full mx-auto flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-shield-halved text-4xl text-kgsa-green"></i>
+                            </div>
+                            <h2 class="text-2xl font-bold uppercase">KGSA</h2>
+                        </div>
+                        <div class="w-1/3 text-center">
+                            <div class="text-sm font-bold text-gray-400 mb-2 uppercase tracking-widest" id="mc-date"></div>
+                            <div class="text-6xl font-black text-kgsa-green mb-2 tracking-widest" id="mc-score"></div>
+                            <div class="inline-block bg-white text-kgsa-dark text-xs font-bold px-3 py-1 rounded-full uppercase">Full Time</div>
+                        </div>
+                        <div class="text-center w-1/3">
+                            <div class="w-24 h-24 bg-gray-800 rounded-full mx-auto flex items-center justify-center border-2 border-gray-600 mb-4">
+                                <i class="fa-solid fa-shield text-4xl text-gray-400"></i>
+                            </div>
+                            <h2 class="text-2xl font-bold uppercase" id="mc-opponent"></h2>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-b-xl shadow-xl p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div>
+                            <h3 class="text-xl font-bold mb-4 border-b-2 border-kgsa-green pb-2 uppercase"><i class="fa-solid fa-futbol mr-2 text-kgsa-green"></i> Goal Scorers</h3>
+                            <ul id="mc-scorers" class="space-y-3 text-lg font-medium text-gray-700"></ul>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-4 border-b-2 border-yellow-400 pb-2 uppercase"><i class="fa-solid fa-clone mr-2 text-yellow-400"></i> Bookings & Notes</h3>
+                            <p id="mc-notes" class="text-gray-700 leading-relaxed whitespace-pre-line"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. GALLERY PAGE -->
+        <div id="view-gallery" class="page-view py-12">
+            <div class="max-w-7xl mx-auto px-4">
+                <h1 class="text-4xl font-extrabold uppercase mb-8 border-l-8 border-kgsa-green pl-4">Media Gallery</h1>
+                <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. NEWS PAGE -->
+        <div id="view-news" class="page-view py-12">
+            <div class="max-w-7xl mx-auto px-4">
+                <h1 class="text-4xl font-extrabold uppercase mb-8 border-l-8 border-kgsa-green pl-4">Academy News</h1>
+                <div id="news-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. TROPHIES PAGE -->
+        <div id="view-trophies" class="page-view py-12">
+            <div class="max-w-7xl mx-auto px-4">
+                <h1 class="text-4xl font-extrabold uppercase mb-8 border-l-8 border-kgsa-green pl-4">Trophy Cabinet</h1>
+                <div class="bg-kgsa-dark rounded-xl p-12 text-center text-white mb-12 shadow-2xl">
+                    <i class="fa-solid fa-trophy text-6xl text-yellow-400 mb-6"></i>
+                    <h2 class="text-3xl font-bold uppercase mb-4">Our Achievements</h2>
+                    <p class="text-gray-300 max-w-2xl mx-auto">A testament to the hard work, dedication, and talent of the Kibera Girls Soccer Academy over the years.</p>
+                </div>
+                <div id="trophies-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 11. CONTACT PAGE -->
+        <div id="view-contact" class="page-view py-12">
+            <div class="max-w-7xl mx-auto px-4">
+                <h1 class="text-4xl font-extrabold uppercase mb-8 border-l-8 border-kgsa-green pl-4">Contact Us</h1>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Info -->
+                    <div>
+                        <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                            <h3 class="text-2xl font-bold mb-6 uppercase">Get in Touch</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-kgsa-light rounded-full flex items-center justify-center text-kgsa-green text-xl shrink-0 mr-4">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900">Location</h4>
+                                        <p class="text-gray-600">Kibera Girls Soccer Academy<br>MQQP+GQ Nairobi, Kenya</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-kgsa-light rounded-full flex items-center justify-center text-kgsa-green text-xl shrink-0 mr-4">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900">Phone</h4>
+                                        <p class="text-gray-600">0710188512</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-kgsa-light rounded-full flex items-center justify-center text-kgsa-green text-xl shrink-0 mr-4">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900">Email</h4>
+                                        <p class="text-gray-600">info@kiberagirlssoccer.org</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Form -->
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <h3 class="text-2xl font-bold mb-6 uppercase">Send a Message</h3>
+                        <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-1">Full Name</label>
+                                <input type="text" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-kgsa-green focus:border-kgsa-green">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-1">Email Address</label>
+                                <input type="email" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-kgsa-green focus:border-kgsa-green">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-1">Message</label>
+                                <textarea rows="4" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-kgsa-green focus:border-kgsa-green"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-kgsa-green hover:bg-kgsa-accent text-white font-bold py-3 px-4 rounded-md transition">
+                                Send Message <i class="fa-solid fa-paper-plane ml-2"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 12. ADMIN LOGIN PAGE -->
+        <div id="view-admin-login" class="page-view py-20">
+            <div class="max-w-md mx-auto bg-white rounded-xl shadow-2xl p-8 border-t-8 border-kgsa-dark">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-kgsa-dark rounded-full mx-auto flex items-center justify-center text-white text-3xl mb-4">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <h2 class="text-2xl font-black uppercase tracking-wider text-kgsa-dark">Admin Portal</h2>
+                    <p class="text-gray-500 text-sm mt-2">Authorized personnel only</p>
+                </div>
+                <form onsubmit="handleAdminLogin(event)" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Username</label>
+                        <input type="text" id="admin-user" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-kgsa-green focus:border-kgsa-green bg-gray-50" placeholder="Enter 'admin'">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Password</label>
+                        <input type="password" id="admin-pass" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-kgsa-green focus:border-kgsa-green bg-gray-50" placeholder="Enter 'admin123'">
+                    </div>
+                    <div id="login-error" class="text-red-500 text-sm font-bold hidden">Invalid credentials.</div>
+                    <button type="submit" class="w-full bg-kgsa-dark hover:bg-black text-white font-bold py-3 px-4 rounded-md transition uppercase tracking-wider">
+                        Secure Login
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 13. ADMIN DASHBOARD -->
+        <div id="view-admin-dashboard" class="page-view py-8 bg-gray-100 min-h-screen">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex justify-between items-center bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8">
+                    <div>
+                        <h1 class="text-3xl font-black uppercase text-kgsa-dark">Dashboard</h1>
+                        <p class="text-kgsa-green font-bold">Content Management System</p>
+                    </div>
+                    <button onclick="logoutAdmin()" class="bg-red-100 text-red-600 hover:bg-red-200 font-bold py-2 px-4 rounded transition">
+                        <i class="fa-solid fa-arrow-right-from-bracket mr-2"></i> Logout
+                    </button>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-8">
+                    <!-- Sidebar Navigation -->
+                    <div class="w-full md:w-64 bg-white rounded-xl shadow-sm border border-gray-200 p-4 shrink-0 h-fit">
+                        <ul class="space-y-2">
+                            <li><button onclick="switchAdminTab('hero')" class="w-full text-left px-4 py-3 rounded-lg font-bold text-gray-700 hover:bg-gray-100 admin-nav-btn" data-target="hero"><i class="fa-solid fa-image w-6"></i> Hero Section</button></li>
+                            <li><button onclick="switchAdminTab('team')" class="w-full text-left px-4 py-3 rounded-lg font-bold text-gray-700 hover:bg-gray-100 admin-nav-btn" data-target="team"><i class="fa-solid fa-users w-6"></i> Team Info</button></li>
+                            <li><button onclick="switchAdminTab('players')" class="w-full text-left px-4 py-3 rounded-lg font-bold text-gray-700 hover:bg-gray-100 admin-nav-btn" data-target="players"><i class="fa-solid fa-person-running w-6"></i> Players</button></li>
+                            <li><button onclick="switchAdminTab('fixtures')" class="w-full text-left px-4 py-3 rounded-lg font-bold text-gray-700 hover:bg-gray-100 admin-nav-btn" data-target="fixtures"><i class="fa-solid fa-calendar w-6"></i> Fixtures</button></li>
+                            <li><button onclick="switchAdminTab('results')" class="w-full text-left px-4 py-3 rounded-lg font-bold text-gray-700 hover:bg-gray-100 admin-nav-btn" data-target="results"><i class="fa-solid fa-trophy w-6"></i> Results</button></li>
+                            <li><button onclick="switchAdminTab('gallery')" class="w-full text-left px-4 py-3 rounded-lg font-bold text-gray-700 hover:bg-gray-100 admin-nav-btn" data-target="gallery"><i class="fa-solid fa-camera w-6"></i> Gallery</button></li>
+                            <li><button onclick="switchAdminTab('news')" class="w-full text-left px-4 py-3 rounded-lg font-bold text-gray-700 hover:bg-gray-100 admin-nav-btn" data-target="news"><i class="fa-solid fa-newspaper w-6"></i> News</button></li>
+                            <li><button onclick="switchAdminTab('trophies')" class="w-full text-left px-4 py-3 rounded-lg font-bold text-gray-700 hover:bg-gray-100 admin-nav-btn" data-target="trophies"><i class="fa-solid fa-award w-6"></i> Trophies</button></li>
+                        </ul>
+                    </div>
+
+                    <!-- Content Area -->
+                    <div class="flex-grow bg-white rounded-xl shadow-sm border border-gray-200 p-6 md:p-8">
+                        
+                        <!-- Hero Tab -->
+                        <div id="admin-tab-hero" class="admin-tab-content active">
+                            <h2 class="text-2xl font-bold mb-6 border-b pb-2">Edit Hero Section</h2>
+                            <form onsubmit="saveHero(event)" class="space-y-4">
+                                <div>
+                                    <label class="block font-bold mb-1">Title</label>
+                                    <input type="text" id="edit-hero-title" class="w-full border p-2 rounded" required>
+                                </div>
+                                <div>
+                                    <label class="block font-bold mb-1">Description</label>
+                                    <textarea id="edit-hero-desc" class="w-full border p-2 rounded" rows="3" required></textarea>
+                                </div>
+                                <div>
+                                    <label class="block font-bold mb-1">Hero Image (Upload New to Replace)</label>
+                                    <input type="file" id="edit-hero-image" accept="image/*" class="w-full border p-2 rounded bg-gray-50">
+                                    <img id="admin-hero-preview" src="" class="mt-2 h-32 object-cover rounded shadow hidden">
+                                </div>
+                                <button type="submit" class="bg-kgsa-green text-white font-bold py-2 px-6 rounded hover:bg-green-700">Save Hero Details</button>
+                            </form>
+                        </div>
+
+                        <!-- Team Tab -->
+                        <div id="admin-tab-team" class="admin-tab-content">
+                            <h2 class="text-2xl font-bold mb-6 border-b pb-2">Edit Team Info</h2>
+                            <form onsubmit="saveTeam(event)" class="space-y-4">
+                                <div>
+                                    <label class="block font-bold mb-1">Coach Name</label>
+                                    <input type="text" id="edit-team-coach" class="w-full border p-2 rounded" required>
+                                </div>
+                                <div>
+                                    <label class="block font-bold mb-1">Coach Bio/Role</label>
+                                    <input type="text" id="edit-team-coach-bio" class="w-full border p-2 rounded" required>
+                                </div>
+                                <div>
+                                    <label class="block font-bold mb-1">Coach Photo (Upload New)</label>
+                                    <input type="file" id="edit-team-coach-photo" accept="image/*" class="w-full border p-2 rounded">
+                                </div>
+                                <div>
+                                    <label class="block font-bold mb-1">Team Formation</label>
+                                    <input type="text" id="edit-team-formation" class="w-full border p-2 rounded" placeholder="e.g. 4-3-3" required>
+                                </div>
+                                <div>
+                                    <label class="block font-bold mb-1">Academy History</label>
+                                    <textarea id="edit-team-history" class="w-full border p-2 rounded" rows="6" required></textarea>
+                                </div>
+                                <div>
+                                    <label class="block font-bold mb-1">Main Team Photo (Upload New)</label>
+                                    <input type="file" id="edit-team-main-photo" accept="image/*" class="w-full border p-2 rounded">
+                                </div>
+                                <button type="submit" class="bg-kgsa-green text-white font-bold py-2 px-6 rounded hover:bg-green-700">Save Team Info</button>
+                            </form>
+                        </div>
+
+                        <!-- Generic List Tabs Container (Players, Fixtures, Results, Gallery, News, Trophies) -->
+                        <div id="admin-list-container" class="hidden">
+                            <div class="flex justify-between items-center mb-6 border-b pb-2">
+                                <h2 id="admin-list-title" class="text-2xl font-bold capitalize">Manage Items</h2>
+                                <button onclick="openAdminModal()" class="bg-kgsa-dark text-white font-bold py-2 px-4 rounded hover:bg-black"><i class="fa-solid fa-plus mr-1"></i> Add New</button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-gray-100 border-b-2 border-gray-300">
+                                            <th class="p-3 font-bold text-gray-700">Preview / Detail</th>
+                                            <th class="p-3 font-bold text-gray-700 text-right">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-list-body">
+                                        <!-- Injected by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-kgsa-dark text-white pt-12 pb-6 border-t-4 border-kgsa-green mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-futbol text-2xl text-kgsa-green mr-3"></i>
+                        <span class="font-bold text-xl uppercase tracking-wider">KGSA</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">Empowering young women through football, education, and leadership in Kibera, Nairobi.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4 uppercase border-b border-gray-700 pb-2">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><button onclick="navigate('home')" class="hover:text-kgsa-green transition">Home</button></li>
+                        <li><button onclick="navigate('team')" class="hover:text-kgsa-green transition">About The Team</button></li>
+                        <li><button onclick="navigate('players')" class="hover:text-kgsa-green transition">Player Roster</button></li>
+                        <li><button onclick="navigate('fixtures')" class="hover:text-kgsa-green transition">Match Fixtures</button></li>
+                        <li><button onclick="navigate('admin-login')" class="hover:text-kgsa-green transition"><i class="fa-solid fa-lock text-xs mr-1"></i> Staff Login</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4 uppercase border-b border-gray-700 pb-2">Contact Info</h4>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-start"><i class="fa-solid fa-location-dot mt-1 mr-3 text-kgsa-green w-4 text-center"></i> MQQP+GQ Nairobi, Kenya</li>
+                        <li class="flex items-start"><i class="fa-solid fa-phone mt-1 mr-3 text-kgsa-green w-4 text-center"></i> 0710188512</li>
+                    </ul>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-kgsa-green transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-kgsa-green transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-red-600 transition"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-6 text-center text-sm text-gray-500">
+                <p>&copy; <span id="current-year"></span> Kibera Girls Soccer Academy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Universal Modal for Admin Forms -->
+    <div id="admin-modal" class="fixed inset-0 bg-black bg-opacity-75 z-[60] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center bg-kgsa-dark text-white p-4 sticky top-0 z-10">
+                <h3 id="admin-modal-title" class="text-xl font-bold uppercase">Add Item</h3>
+                <button onclick="closeAdminModal()" class="text-gray-300 hover:text-white"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            </div>
+            <div class="p-6">
+                <form id="admin-modal-form" onsubmit="handleModalSubmit(event)" class="space-y-4">
+                    <!-- Form fields injected by JS dynamically based on active tab -->
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // --- 1. DEFAULT MOCK DATA ---
+        const defaultData = {
+            hero: {
+                title: "Kibera Girls Soccer Academy",
+                description: "Empowering girls, building futures, and dominating the pitch in Nairobi.",
+                image: "https://images.unsplash.com/photo-1518605368461-1e1e11411516?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+            },
+            team: {
+                coach: "Sarah Onyango",
+                coachBio: "Former National Team Captain. UEFA B License.",
+                coachImage: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                formation: "4-3-3 Attacking",
+                history: "Founded in 2006, KGSA started as a small community initiative in the heart of Kibera, Nairobi.\n\nOver the years, it has grown into a premier institution that not only trains top-tier female footballers but also emphasizes education and leadership. We believe in breaking barriers and proving that talent thrives everywhere.",
+                mainImage: "https://images.unsplash.com/photo-1518622156942-1e9a4f49ed8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+            },
+            players: [
+                { id: "p1", name: "Amina Juma", position: "Forward", number: 9, height: "165cm", foot: "Right", age: 19, goals: 14, assists: 3, apps: 20, image: "https://images.unsplash.com/photo-1531123897727-8f129e1bf98c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: "p2", name: "Grace Wanjiku", position: "Midfielder", number: 10, height: "160cm", foot: "Left", age: 21, goals: 5, assists: 12, apps: 22, image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: "p3", name: "Faith Mutua", position: "Defender", number: 4, height: "172cm", foot: "Right", age: 20, goals: 2, assists: 1, apps: 22, image: "https://images.unsplash.com/photo-1508214751196-bfdd4ca4ccaa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: "p4", name: "Joy Akinyi", position: "Goalkeeper", number: 1, height: "175cm", foot: "Right", age: 22, goals: 0, assists: 0, apps: 22, image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" }
+            ],
+            fixtures: [
+                { id: "f1", opponent: "Mathare United Women", date: "2026-04-15", time: "15:00", venue: "Camp Toyoyo" },
+                { id: "f2", opponent: "Thika Queens", date: "2026-04-22", time: "14:00", venue: "Thika Stadium" }
+            ],
+            results: [
+                { id: "r1", opponent: "Gor Mahia Queens", date: "2026-03-10", score: "3-1", scorers: "Amina J. (12', 45'), Grace W. (89')", notes: "Yellow Card: Faith M. (33')" },
+                { id: "r2", opponent: "Vihiga Queens", date: "2026-03-03", score: "1-1", scorers: "Amina J. (75')", notes: "Tough away match. Goalkeeper Joy made 5 saves." }
+            ],
+            gallery: [
+                { id: "g1", url: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+                { id: "g2", url: "https://images.unsplash.com/photo-1526232761682-d26e03ac148e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+                { id: "g3", url: "https://images.unsplash.com/photo-1518609878373-06d740f60d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" }
+            ],
+            news: [
+                { id: "n1", title: "KGSA Wins Derbey Clash!", date: "2026-03-11", content: "An incredible performance saw the girls take down local rivals with a stunning 3-1 victory.", image: "https://images.unsplash.com/photo-1431324155629-1a6fc1ac5e52?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" },
+                { id: "n2", title: "New Training Facility Opens", date: "2026-02-20", content: "Thanks to our sponsors, we have upgraded our gym and recovery areas to help our athletes stay at the top of their game.", image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" }
+            ],
+            trophies: [
+                { id: "t1", name: "Nairobi Regional Cup", year: "2025" },
+                { id: "t2", name: "Women's Premier League (Runners Up)", year: "2024" },
+                { id: "t3", name: "Kibera Community Shield", year: "2023" }
+            ]
+        };
+
+        // --- 2. STATE MANAGEMENT ---
+        let appData = {};
+        let activeAdminTab = 'hero';
+        let itemToEdit = null;
+
+        function loadData() {
+            const stored = localStorage.getItem('kgsa_db');
+            if (stored) {
+                appData = JSON.parse(stored);
+            } else {
+                appData = JSON.parse(JSON.stringify(defaultData));
+                saveData();
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem('kgsa_db', JSON.stringify(appData));
+            } catch (e) {
+                console.error("Storage limit reached or error saving data.", e);
+                alert("Warning: Local storage is full. Try deleting old images.");
+            }
+        }
+
+        // --- 3. IMAGE PROCESSING (File to Base64 with compression) ---
+        function processImageUpload(file, callback) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    
+                    // Max width/height to save local storage space
+                    const MAX_DIMENSION = 800;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > MAX_DIMENSION) {
+                            height *= MAX_DIMENSION / width;
+                            width = MAX_DIMENSION;
+                        }
+                    } else {
+                        if (height > MAX_DIMENSION) {
+                            width *= MAX_DIMENSION / height;
+                            height = MAX_DIMENSION;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    ctx.drawImage(img, 0, 0, width, height);
+                    
+                    // Compress to JPEG 70% quality
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+                    callback(dataUrl);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // --- 4. ROUTING & NAVIGATION ---
+        function navigate(viewId, param = null) {
+            // Hide all views
+            document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+            
+            // Show target view
+            document.getElementById(`view-${viewId}`).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+
+            // Special data binding for specific views
+            if (viewId === 'player-profile' && param) renderPlayerProfile(param);
+            if (viewId === 'match-center' && param) renderMatchCenter(param);
+            
+            // Secure admin dashboard
+            if (viewId === 'admin-dashboard') {
+                if (sessionStorage.getItem('kgsa_admin') !== 'true') {
+                    navigate('admin-login');
+                    return;
+                }
+                initAdminDashboard();
+            }
+
+            // Update UI
+            renderPublicViews();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+        // --- 5. RENDER PUBLIC VIEWS ---
+        function renderPublicViews() {
+            // Hero
+            document.getElementById('home-hero-title').textContent = appData.hero.title;
+            document.getElementById('home-hero-desc').textContent = appData.hero.description;
+            document.getElementById('home-hero-img').src = appData.hero.image;
+
+            // Home Widgets
+            if(appData.fixtures.length > 0) {
+                const next = appData.fixtures.sort((a,b) => new Date(a.date) - new Date(b.date))[0];
+                document.getElementById('home-next-match').innerHTML = `
+                    <div class="font-bold text-lg">${next.opponent}</div>
+                    <div class="text-sm text-gray-600 mt-1">${new Date(next.date).toDateString()} | ${next.time}</div>
+                    <div class="text-xs text-gray-500 mt-1"><i class="fa-solid fa-location-dot"></i> ${next.venue}</div>
+                `;
+            }
+
+            if(appData.results.length > 0) {
+                const last = appData.results.sort((a,b) => new Date(b.date) - new Date(a.date))[0];
+                document.getElementById('home-latest-result').innerHTML = `
+                    <div class="font-bold text-lg">${last.opponent}</div>
+                    <div class="text-3xl font-black text-kgsa-green my-2">${last.score}</div>
+                    <div class="text-sm text-gray-600">${new Date(last.date).toDateString()}</div>
+                `;
+            }
+
+            if(appData.players.length > 0) {
+                const top = [...appData.players].sort((a,b) => b.goals - a.goals)[0];
+                document.getElementById('home-top-scorer').innerHTML = `
+                    <img src="${top.image}" class="w-16 h-16 rounded-full object-cover border-2 border-kgsa-green">
+                    <div>
+                        <div class="font-bold text-lg">${top.name}</div>
+                        <div class="text-kgsa-green font-bold text-sm">${top.goals} Goals this season</div>
+                    </div>
+                `;
+            }
+
+            // Home News
+            const newsGrid = document.getElementById('home-news-grid');
+            newsGrid.innerHTML = appData.news.slice(0,3).map(n => `
+                <div class="bg-white rounded-lg shadow overflow-hidden cursor-pointer card-hover" onclick="navigate('news')">
+                    <img src="${n.image}" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <div class="text-xs text-gray-500 mb-2">${new Date(n.date).toDateString()}</div>
+                        <h4 class="font-bold text-lg mb-2 line-clamp-2">${n.title}</h4>
+                    </div>
+                </div>
+            `).join('');
+
+            // Team Info
+            document.getElementById('team-coach-name').textContent = appData.team.coach;
+            document.getElementById('team-coach-bio').textContent = appData.team.coachBio;
+            document.getElementById('team-coach-photo').src = appData.team.coachImage;
+            document.getElementById('team-formation').textContent = appData.team.formation;
+            document.getElementById('team-history').textContent = appData.team.history;
+            document.getElementById('team-main-photo').src = appData.team.mainImage;
+
+            // Players List
+            const playersGrid = document.getElementById('players-grid');
+            playersGrid.innerHTML = appData.players.map(p => `
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden cursor-pointer card-hover group" onclick="navigate('player-profile', '${p.id}')">
+                    <div class="relative h-64 overflow-hidden bg-gray-200">
+                        <img src="${p.image}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                            <span class="text-kgsa-green font-bold text-3xl float-right opacity-80">${p.number}</span>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-white relative z-10">
+                        <h3 class="font-bold text-xl uppercase">${p.name}</h3>
+                        <p class="text-gray-500 font-bold text-sm uppercase">${p.position}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Fixtures
+            const fixList = document.getElementById('fixtures-list');
+            fixList.innerHTML = appData.fixtures.sort((a,b) => new Date(a.date) - new Date(b.date)).map(f => `
+                <div class="bg-white rounded-lg shadow p-6 flex flex-col md:flex-row justify-between items-center border-l-4 border-kgsa-dark card-hover">
+                    <div class="flex items-center gap-6 mb-4 md:mb-0 w-full md:w-2/3">
+                        <div class="text-center w-24 shrink-0 border-r pr-6">
+                            <div class="font-black text-xl">${new Date(f.date).getDate()}</div>
+                            <div class="text-sm uppercase font-bold text-gray-500">${new Date(f.date).toLocaleString('default', { month: 'short' })}</div>
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-kgsa-green uppercase mb-1">vs</div>
+                            <h3 class="font-bold text-2xl uppercase">${f.opponent}</h3>
+                        </div>
+                    </div>
+                    <div class="text-right w-full md:w-1/3 flex flex-row md:flex-col justify-between md:justify-center text-gray-600 text-sm font-bold bg-gray-50 md:bg-transparent p-3 md:p-0 rounded">
+                        <span><i class="fa-regular fa-clock mr-1"></i> ${f.time}</span>
+                        <span class="md:mt-2"><i class="fa-solid fa-location-dot mr-1 text-kgsa-green"></i> ${f.venue}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            // Results
+            const resList = document.getElementById('results-list');
+            resList.innerHTML = appData.results.sort((a,b) => new Date(b.date) - new Date(a.date)).map(r => `
+                <div class="bg-white rounded-lg shadow overflow-hidden border-l-4 border-kgsa-green card-hover cursor-pointer" onclick="navigate('match-center', '${r.id}')">
+                    <div class="p-6 flex flex-col md:flex-row justify-between items-center">
+                        <div class="w-full md:w-1/3 text-center md:text-left mb-4 md:mb-0">
+                            <div class="text-xs text-gray-500 font-bold uppercase mb-1">${new Date(r.date).toDateString()}</div>
+                            <h3 class="font-bold text-xl uppercase text-kgsa-dark">KGSA</h3>
+                        </div>
+                        <div class="w-full md:w-1/3 text-center mb-4 md:mb-0">
+                            <div class="inline-block bg-kgsa-dark text-white text-3xl font-black px-6 py-2 rounded-lg tracking-widest">${r.score}</div>
+                            <div class="text-xs text-kgsa-green mt-2 font-bold uppercase">Full Time</div>
+                        </div>
+                        <div class="w-full md:w-1/3 text-center md:text-right">
+                            <div class="text-xs text-gray-500 font-bold uppercase mb-1">Opponent</div>
+                            <h3 class="font-bold text-xl uppercase">${r.opponent}</h3>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 px-6 py-3 border-t text-sm text-center md:text-left text-gray-600">
+                        <i class="fa-solid fa-futbol text-kgsa-green mr-2"></i> ${r.scorers || 'No scorers listed'}
+                    </div>
+                </div>
+            `).join('');
+
+            // Gallery
+            const galGrid = document.getElementById('gallery-grid');
+            galGrid.innerHTML = appData.gallery.map(g => `
+                <div class="aspect-square bg-gray-200 rounded-lg overflow-hidden shadow">
+                    <img src="${g.url}" class="w-full h-full object-cover hover:scale-110 transition duration-500 cursor-pointer">
+                </div>
+            `).join('');
+
+            // News
+            const newsPageList = document.getElementById('news-list');
+            newsPageList.innerHTML = appData.news.sort((a,b) => new Date(b.date) - new Date(a.date)).map(n => `
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col">
+                    <img src="${n.image}" class="w-full h-56 object-cover">
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="text-sm font-bold text-kgsa-green mb-2"><i class="fa-regular fa-calendar mr-1"></i> ${new Date(n.date).toDateString()}</div>
+                        <h3 class="font-bold text-xl mb-3 leading-tight">${n.title}</h3>
+                        <p class="text-gray-600 mb-4 flex-grow">${n.content}</p>
+                        <button class="mt-auto text-left font-bold text-kgsa-dark hover:text-kgsa-green transition">Read More <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Trophies
+            const troGrid = document.getElementById('trophies-grid');
+            troGrid.innerHTML = appData.trophies.map(t => `
+                <div class="bg-white p-6 rounded-xl shadow border border-gray-100 text-center card-hover">
+                    <div class="w-16 h-16 bg-yellow-50 rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-yellow-200">
+                        <i class="fa-solid fa-medal text-2xl text-yellow-500"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">${t.name}</h3>
+                    <p class="text-kgsa-green font-bold">${t.year}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderPlayerProfile(id) {
+            const player = appData.players.find(p => p.id === id);
+            if(!player) return navigate('players');
+
+            document.getElementById('profile-photo').src = player.image;
+            document.getElementById('profile-name').textContent = player.name;
+            document.getElementById('profile-position').textContent = player.position;
+            document.getElementById('profile-number').textContent = player.number;
+            document.getElementById('profile-bg-number').textContent = player.number;
+            document.getElementById('profile-height').textContent = player.height;
+            document.getElementById('profile-foot').textContent = player.foot;
+            document.getElementById('profile-age').textContent = player.age;
+            document.getElementById('profile-goals').textContent = player.goals;
+            document.getElementById('profile-assists').textContent = player.assists;
+            document.getElementById('profile-apps').textContent = player.apps;
+        }
+
+        function renderMatchCenter(id) {
+            const match = appData.results.find(m => m.id === id);
+            if(!match) return navigate('results');
+
+            document.getElementById('mc-opponent').textContent = match.opponent;
+            document.getElementById('mc-date').textContent = new Date(match.date).toDateString();
+            document.getElementById('mc-score').textContent = match.score;
+            
+            const scorersList = document.getElementById('mc-scorers');
+            scorersList.innerHTML = '';
+            if(match.scorers) {
+                match.scorers.split(',').forEach(s => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<i class="fa-solid fa-futbol text-kgsa-green mr-2 text-sm"></i> ${s.trim()}`;
+                    scorersList.appendChild(li);
+                });
+            } else {
+                scorersList.innerHTML = '<li class="text-gray-500 italic">No scorers recorded.</li>';
+            }
+
+            document.getElementById('mc-notes').textContent = match.notes || "No additional match notes.";
+        }
+
+        // --- 6. FORMS & ACTIONS ---
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            alert("Message sent successfully! We will get back to you soon.");
+            e.target.reset();
+        }
+
+        // --- 7. ADMIN DASHBOARD LOGIC ---
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('admin-user').value;
+            const pass = document.getElementById('admin-pass').value;
+            
+            if (user === 'admin' && pass === 'admin123') {
+                sessionStorage.setItem('kgsa_admin', 'true');
+                document.getElementById('login-error').classList.add('hidden');
+                e.target.reset();
+                navigate('admin-dashboard');
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem('kgsa_admin');
+            navigate('home');
+        }
+
+        function initAdminDashboard() {
+            // Populate standard forms
+            document.getElementById('edit-hero-title').value = appData.hero.title;
+            document.getElementById('edit-hero-desc').value = appData.hero.description;
+            document.getElementById('admin-hero-preview').src = appData.hero.image;
+            document.getElementById('admin-hero-preview').classList.remove('hidden');
+
+            document.getElementById('edit-team-coach').value = appData.team.coach;
+            document.getElementById('edit-team-coach-bio').value = appData.team.coachBio;
+            document.getElementById('edit-team-formation').value = appData.team.formation;
+            document.getElementById('edit-team-history').value = appData.team.history;
+
+            switchAdminTab('hero');
+        }
+
+        function switchAdminTab(tabName) {
+            activeAdminTab = tabName;
+            
+            // UI Button Active State
+            document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+                btn.classList.remove('bg-kgsa-green', 'text-white');
+                btn.classList.add('text-gray-700');
+                if(btn.dataset.target === tabName) {
+                    btn.classList.add('bg-kgsa-green', 'text-white');
+                    btn.classList.remove('text-gray-700');
+                }
+            });
+
+            // Hide all
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById('admin-list-container').classList.add('hidden');
+
+            // Show specific or generic list
+            if (tabName === 'hero' || tabName === 'team') {
+                document.getElementById(`admin-tab-${tabName}`).classList.add('active');
+            } else {
+                document.getElementById('admin-list-container').classList.remove('hidden');
+                document.getElementById('admin-list-title').textContent = `Manage ${tabName}`;
+                renderAdminList(tabName);
+            }
+        }
+
+        function saveHero(e) {
+            e.preventDefault();
+            appData.hero.title = document.getElementById('edit-hero-title').value;
+            appData.hero.description = document.getElementById('edit-hero-desc').value;
+            
+            const file = document.getElementById('edit-hero-image').files[0];
+            if (file) {
+                processImageUpload(file, (dataUrl) => {
+                    appData.hero.image = dataUrl;
+                    document.getElementById('admin-hero-preview').src = dataUrl;
+                    finishSave("Hero section updated.");
+                });
+            } else {
+                finishSave("Hero text updated.");
+            }
+        }
+
+        function saveTeam(e) {
+            e.preventDefault();
+            appData.team.coach = document.getElementById('edit-team-coach').value;
+            appData.team.coachBio = document.getElementById('edit-team-coach-bio').value;
+            appData.team.formation = document.getElementById('edit-team-formation').value;
+            appData.team.history = document.getElementById('edit-team-history').value;
+
+            let filesProcessed = 0;
+            let totalFiles = 0;
+            const cFile = document.getElementById('edit-team-coach-photo').files[0];
+            const mFile = document.getElementById('edit-team-main-photo').files[0];
+            
+            if(cFile) totalFiles++;
+            if(mFile) totalFiles++;
+
+            if(totalFiles === 0) {
+                finishSave("Team info updated.");
+                return;
+            }
+
+            const checkDone = () => { filesProcessed++; if(filesProcessed === totalFiles) finishSave("Team info and photos updated."); };
+
+            if(cFile) processImageUpload(cFile, (url) => { appData.team.coachImage = url; checkDone(); });
+            if(mFile) processImageUpload(mFile, (url) => { appData.team.mainImage = url; checkDone(); });
+        }
+
+        function finishSave(msg) {
+            saveData();
+            renderPublicViews();
+            alert(msg);
+        }
+
+        // --- Admin List & Modals (CRUD for Arrays) ---
+        function renderAdminList(type) {
+            const tbody = document.getElementById('admin-list-body');
+            tbody.innerHTML = '';
+            
+            const list = appData[type] || [];
+            
+            if(list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="2" class="p-4 text-center text-gray-500">No items found.</td></tr>`;
+                return;
+            }
+
+            list.forEach((item, index) => {
+                let preview = '';
+                if(type === 'players') preview = `<div class="flex items-center"><img src="${item.image}" class="w-10 h-10 rounded-full mr-3 object-cover"> <b>${item.name}</b> (${item.position})</div>`;
+                if(type === 'fixtures') preview = `<b>${item.opponent}</b> - ${item.date}`;
+                if(type === 'results') preview = `<b>vs ${item.opponent}</b> [${item.score}]`;
+                if(type === 'gallery') preview = `<img src="${item.url}" class="h-12 rounded object-cover">`;
+                if(type === 'news') preview = `<b>${item.title}</b> - ${item.date}`;
+                if(type === 'trophies') preview = `<b>${item.name}</b> (${item.year})`;
+
+                tbody.innerHTML += `
+                    <tr class="border-b">
+                        <td class="p-3">${preview}</td>
+                        <td class="p-3 text-right">
+                            <button onclick="deleteItem('${type}', '${item.id}')" class="text-red-500 hover:bg-red-50 p-2 rounded"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function deleteItem(type, id) {
+            if(confirm('Are you sure you want to delete this item?')) {
+                appData[type] = appData[type].filter(i => i.id !== id);
+                saveData();
+                renderAdminList(type);
+                renderPublicViews();
+            }
+        }
+
+        function openAdminModal() {
+            const form = document.getElementById('admin-modal-form');
+            form.innerHTML = ''; // clear previous
+            document.getElementById('admin-modal-title').textContent = `Add New ${activeAdminTab.slice(0,-1)}`;
+            
+            // Build form dynamically based on type
+            if(activeAdminTab === 'players') {
+                form.innerHTML = `
+                    <input type="text" id="m-name" placeholder="Name" required class="w-full border p-2 rounded mb-2">
+                    <select id="m-pos" required class="w-full border p-2 rounded mb-2">
+                        <option value="Goalkeeper">Goalkeeper</option>
+                        <option value="Defender">Defender</option>
+                        <option value="Midfielder">Midfielder</option>
+                        <option value="Forward">Forward</option>
+                    </select>
+                    <div class="grid grid-cols-2 gap-2 mb-2">
+                        <input type="number" id="m-num" placeholder="Jersey No." required class="border p-2 rounded">
+                        <input type="number" id="m-age" placeholder="Age" required class="border p-2 rounded">
+                        <input type="text" id="m-height" placeholder="Height (e.g. 170cm)" class="border p-2 rounded">
+                        <select id="m-foot" class="border p-2 rounded">
+                            <option value="Right">Right Foot</option>
+                            <option value="Left">Left Foot</option>
+                            <option value="Both">Both</option>
+                        </select>
+                        <input type="number" id="m-goals" placeholder="Goals" value="0" class="border p-2 rounded">
+                        <input type="number" id="m-assists" placeholder="Assists" value="0" class="border p-2 rounded">
+                    </div>
+                    <label class="block text-sm font-bold mt-2">Player Photo</label>
+                    <input type="file" id="m-img" accept="image/*" required class="w-full border p-2 rounded mb-4">
+                `;
+            } else if(activeAdminTab === 'fixtures') {
+                form.innerHTML = `
+                    <input type="text" id="m-opp" placeholder="Opponent Name" required class="w-full border p-2 rounded mb-2">
+                    <input type="date" id="m-date" required class="w-full border p-2 rounded mb-2">
+                    <input type="time" id="m-time" required class="w-full border p-2 rounded mb-2">
+                    <input type="text" id="m-venue" placeholder="Venue" required class="w-full border p-2 rounded mb-4">
+                `;
+            } else if(activeAdminTab === 'results') {
+                form.innerHTML = `
+                    <input type="text" id="m-opp" placeholder="Opponent Name" required class="w-full border p-2 rounded mb-2">
+                    <input type="date" id="m-date" required class="w-full border p-2 rounded mb-2">
+                    <input type="text" id="m-score" placeholder="Score (e.g. 2-1)" required class="w-full border p-2 rounded mb-2">
+                    <input type="text" id="m-scorers" placeholder="Scorers (Comma separated)" class="w-full border p-2 rounded mb-2">
+                    <textarea id="m-notes" placeholder="Match Notes / Cards" rows="3" class="w-full border p-2 rounded mb-4"></textarea>
+                `;
+            } else if(activeAdminTab === 'gallery') {
+                form.innerHTML = `
+                    <label class="block text-sm font-bold mt-2 mb-1">Select Image File</label>
+                    <input type="file" id="m-img" accept="image/*" required class="w-full border p-2 rounded mb-4 bg-gray-50">
+                    <p class="text-xs text-gray-500 mb-4">Image will be automatically resized for web.</p>
+                `;
+            } else if(activeAdminTab === 'news') {
+                form.innerHTML = `
+                    <input type="text" id="m-title" placeholder="News Title" required class="w-full border p-2 rounded mb-2">
+                    <input type="date" id="m-date" required class="w-full border p-2 rounded mb-2">
+                    <textarea id="m-content" placeholder="Article Content" required rows="5" class="w-full border p-2 rounded mb-2"></textarea>
+                    <label class="block text-sm font-bold mt-2 mb-1">Article Image</label>
+                    <input type="file" id="m-img" accept="image/*" required class="w-full border p-2 rounded mb-4">
+                `;
+            } else if(activeAdminTab === 'trophies') {
+                form.innerHTML = `
+                    <input type="text" id="m-name" placeholder="Trophy Name" required class="w-full border p-2 rounded mb-2">
+                    <input type="text" id="m-year" placeholder="Year" required class="w-full border p-2 rounded mb-4">
+                `;
+            }
+
+            form.innerHTML += `<button type="submit" class="w-full bg-kgsa-dark text-white font-bold py-3 rounded">Save Item</button>`;
+            document.getElementById('admin-modal').classList.remove('hidden');
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+
+        function handleModalSubmit(e) {
+            e.preventDefault();
+            const id = 'item_' + Date.now();
+            let newItem = { id };
+
+            const saveAndClose = () => {
+                appData[activeAdminTab].unshift(newItem); // Add to beginning
+                saveData();
+                renderAdminList(activeAdminTab);
+                renderPublicViews();
+                closeAdminModal();
+            };
+
+            if (activeAdminTab === 'players') {
+                newItem.name = document.getElementById('m-name').value;
+                newItem.position = document.getElementById('m-pos').value;
+                newItem.number = document.getElementById('m-num').value;
+                newItem.age = document.getElementById('m-age').value;
+                newItem.height = document.getElementById('m-height').value;
+                newItem.foot = document.getElementById('m-foot').value;
+                newItem.goals = document.getElementById('m-goals').value;
+                newItem.assists = document.getElementById('m-assists').value;
+                newItem.apps = 0;
+                processImageUpload(document.getElementById('m-img').files[0], (url) => { newItem.image = url; saveAndClose(); });
+            } 
+            else if (activeAdminTab === 'fixtures') {
+                newItem.opponent = document.getElementById('m-opp').value;
+                newItem.date = document.getElementById('m-date').value;
+                newItem.time = document.getElementById('m-time').value;
+                newItem.venue = document.getElementById('m-venue').value;
+                saveAndClose();
+            }
+            else if (activeAdminTab === 'results') {
+                newItem.opponent = document.getElementById('m-opp').value;
+                newItem.date = document.getElementById('m-date').value;
+                newItem.score = document.getElementById('m-score').value;
+                newItem.scorers = document.getElementById('m-scorers').value;
+                newItem.notes = document.getElementById('m-notes').value;
+                saveAndClose();
+            }
+            else if (activeAdminTab === 'gallery') {
+                processImageUpload(document.getElementById('m-img').files[0], (url) => { newItem.url = url; saveAndClose(); });
+            }
+            else if (activeAdminTab === 'news') {
+                newItem.title = document.getElementById('m-title').value;
+                newItem.date = document.getElementById('m-date').value;
+                newItem.content = document.getElementById('m-content').value;
+                processImageUpload(document.getElementById('m-img').files[0], (url) => { newItem.image = url; saveAndClose(); });
+            }
+            else if (activeAdminTab === 'trophies') {
+                newItem.name = document.getElementById('m-name').value;
+                newItem.year = document.getElementById('m-year').value;
+                saveAndClose();
+            }
+        }
+
+        // --- 8. INITIALIZATION ---
+        window.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            renderPublicViews();
+            
+            // Check hash or default to home
+            const hash = window.location.hash.replace('#', '');
+            if(hash && document.getElementById(`view-${hash}`)) {
+                navigate(hash);
+            } else {
+                navigate('home');
+            }
+        });
+
+    </script>
+</body>
+</html>
